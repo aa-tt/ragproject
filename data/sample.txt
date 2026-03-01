@@ -1,0 +1,35 @@
+RAG LLM Sample Document
+========================
+
+What is Retrieval Augmented Generation?
+----------------------------------------
+Retrieval Augmented Generation (RAG) is a technique that combines information retrieval
+with language model generation. Instead of relying solely on the model's parametric
+knowledge (what it learned during training), RAG retrieves relevant documents from an
+external knowledge base and provides them as context to the LLM before generating an answer.
+
+How does the RAG pipeline work?
+---------------------------------
+1. Ingestion: Documents are loaded, split into chunks, embedded as vectors, and stored
+   in a vector database (ChromaDB in this project).
+
+2. Retrieval: When a user asks a question, it is embedded as a vector and semantically
+   similar chunks are retrieved from the vector store.
+
+3. Generation: The retrieved chunks are passed as context to the LLM, which generates
+   a grounded, factual answer.
+
+Why use RAG?
+-------------
+- Keeps LLM responses grounded in real, up-to-date documents
+- Reduces hallucinations by providing factual context
+- Allows domain-specific knowledge without fine-tuning the model
+- Transparent: sources can be cited alongside answers
+
+Key Components in this Project
+--------------------------------
+- LangChain: Orchestration framework for LLM pipelines
+- ChromaDB: Local vector store for embedding storage and retrieval
+- OpenAI / Ollama: LLM providers for generation and embedding
+- FastAPI: REST API layer for document upload and querying
+- Sentence Transformers: Alternative embedding model (local, no API needed)
